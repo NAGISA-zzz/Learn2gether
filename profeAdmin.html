@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administrar tareas - Learn2gether</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+
+<body class="bg-light" id="admin">
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+        <div class="container">
+
+            <a class="navbar-brand fw-bold d-flex align-items-center" href="inicioProfesor.html">
+                <span class="bg-primary text-white rounded p-2 me-2">L2</span>
+                Learn2gether
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarProfesor">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarProfesor">
+
+                <ul class="navbar-nav me-auto ms-lg-4">
+                    <li class="nav-item">
+                        <a class="nav-link" href="profeInicio.html">Inicio</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link active fw-semibold text-primary"
+                            href="profeAdmin.html">Administrar tareas</a>
+                    </li>
+                </ul>
+
+                <div class="dropdown">
+                    <button class="btn btn-light dropdown-toggle d-flex align-items-center"
+                        data-bs-toggle="dropdown">
+
+                        <img src=""
+                            class="rounded-circle me-2" width="35" height="35"
+                            alt="Foto de perfil" id="imagen">
+                             <p id="username" class="text-black fw-bold fs-5 mb-2"></p>
+
+                        
+                    </button>
+
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li>
+                            <a class="dropdown-item" href="#">Cuenta de profesor</a>
+                        </li>
+
+                        <li><hr class="dropdown-divider"></li>
+
+                        <li>
+                            <a class="dropdown-item text-danger" href="index.html">
+                                Cerrar sesión
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- CONTENIDO -->
+    <main class="container py-5">
+
+        <div class="mb-4">
+            <h2 class="fw-bold">Administrar tareas</h2>
+
+            <p class="text-muted">
+                Publica nuevas tareas o modifica y elimina tus publicaciones existentes.
+            </p>
+        </div>
+
+
+        <!-- AGREGAR TAREA -->
+        <div class="row g-2 mb-4 align-items-end">
+
+            <div class="col-12 col-md-8">
+                <label class="form-label fw-semibold">Nueva tarea</label>
+
+                <textarea class="form-control" rows="2"
+                    placeholder="Escribe el contenido de la tarea..." id="contenidoTarea"></textarea>
+            </div>
+
+            <div class="col-12 col-md-auto">
+                <button class="btn btn-primary w-100" type="button" onclick="agregar()">
+                    + Agregar tarea
+                </button>
+            </div>
+
+        </div>
+
+
+        <!-- PUBLICACIONES -->
+        <h4 class="fw-semibold mb-3">Mis publicaciones</h4>
+
+        <div class="row g-4" id="publisA">
+
+        </div>
+
+    </main>
+
+
+    <!-- MODAL EDITAR TAREA 1 -->
+    <div class="modal fade" id="modalEditar" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title">Editar tarea</h5>
+
+                <button type="button" class="btn-close"
+                    data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+                <label class="form-label">ID de la tarea</label>
+                <input type="number" class="form-control" id="idTarea" readonly>
+
+                <label class="form-label">Contenido de la tarea</label>
+
+                <textarea class="form-control" rows="4" id="contenidoTareaE"></textarea>
+
+                <label class="form-label mt-3">Estado de la tarea</label>
+
+                <select class="form-select" id="estadoTarea">
+                    <option value="true">Vigente</option>
+                    <option value="false">Vencida</option>
+                </select>
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button class="btn btn-secondary" data-bs-dismiss="modal">
+                    Cancelar
+                </button>
+
+                <button class="btn btn-primary" type="button" onclick="editarDatos()">
+                    Guardar cambios
+                </button>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+    <!-- BOOTSTRAP JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+<script src="js/funciones.js"></script>
+</html>
